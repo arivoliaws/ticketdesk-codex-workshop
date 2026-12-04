@@ -1,1 +1,0 @@
-"""TicketDesk: workshop sample project."""
