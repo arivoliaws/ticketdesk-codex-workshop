@@ -1,0 +1,33 @@
+[project]
+name = "ticketdesk"
+version = "0.1.0"
+description = "Workshop sample project: a small support-ticket platform (API + SQL + pipeline + agent)."
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "pydantic>=2", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "baseline: healthy behaviour that must keep passing in every lab",
+    "lab0: project memory file (AGENTS.md)",
+    "lab1: cross-file debugging",
+    "lab2: feature across layers (comments)",
+    "lab3: data pipeline fixes and refactor",
+    "lab4: SQL safety and performance",
+    "lab5: agent orchestration",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
