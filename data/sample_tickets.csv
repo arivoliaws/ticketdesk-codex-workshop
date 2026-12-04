@@ -1,0 +1,9 @@
+ref,customer_email,customer_name,subject,body,priority,status,updated_at
+T-1001,ana@acme.io,Ana Silva,Login loop on SSO,Users bounce back to login,urgent,open,2025-03-01T09:00:00Z
+T-1002,bo@globex.com,Bo Chen,Invoice PDF blank,PDF export is empty,normal,open,2025-03-01T10:30:00+02:00
+T-1003,cy@initech.com,Cy Park,Webhook retries failing,500 on retry,P1,open,2025-03-01 11:00:00
+T-1001,ana@acme.io,Ana Silva,Login loop on SSO,Fixed by rotating cert,urgent,closed,2025-03-02T08:00:00Z
+T-1004,,Dee Ray,Missing email row,x,low,open,2025-03-02T08:00:00Z
+T-1005,ed@umbrella.org,Ed Fox,Bad date,x,high,open,not-a-date
+T-1006,fay@acme.io,Fay Lin,Dark mode request,Please add dark mode,low,open,2025-03-03T12:00:00-05:00
+T-1002,bo@globex.com,Bo Chen,Invoice PDF blank,Resolved after reprocess,normal,closed,2025-03-01T08:45:00Z
