@@ -1,0 +1,26 @@
+# Example only: a read-only Codex review on pull requests.
+# The review job has read-only permissions and does not run repository code with the API key.
+name: codex-review
+on: pull_request
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npm i -g @openai/codex
+      - name: Review (read-only)
+        env:
+          CODEX_API_KEY: ${{ secrets.CODEX_API_KEY }}
+        run: |
+          codex exec --sandbox read-only \
+            "Review the changes against origin/${{ github.base_ref }}. Follow AGENTS.md. Report concrete bugs, string-built SQL and missing tests." \
+            -o review.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: review.md

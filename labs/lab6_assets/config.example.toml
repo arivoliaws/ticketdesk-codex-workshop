@@ -1,0 +1,16 @@
+# Example Codex configuration for the workshop. Copy only what you need into
+# ~/.codex/config.toml (user level) or .codex/config.toml (project level; loaded only for
+# trusted projects). Confirm key names and which keys are honoured at project level in the
+# config reference: https://developers.openai.com/codex/config-reference
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+
+# Example stdio MCP server. Use a SQLite MCP server your organization approves, and point it at
+# the database read-only if the server supports it.
+[mcp_servers.ticketdb]
+command = "uvx"
+args = ["mcp-server-sqlite", "--db-path", "ticketdesk.db"]
